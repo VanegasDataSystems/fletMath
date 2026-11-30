@@ -93,7 +93,7 @@ class Sfx:
         clips = [f"{event}_{n}" for event, names in SOUNDS.items() for n in names]
         if sys.platform == "emscripten":
             try:
-                import js  # ty: ignore[unresolved-import]  # Pyodide only
+                import js  # ty: ignore[import-not-found]  # Pyodide only
 
                 self.channel = js.BroadcastChannel.new("fletmath-sfx")
                 self.channel.postMessage("preload:" + ",".join(clips))
